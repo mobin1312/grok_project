@@ -107,6 +107,10 @@ if __name__ == '__main__':
     info('*** Injecting PCAP traffic from InSDN dataset on h1...\n')
     attacker_host.cmd(f'tcpreplay --intf1={attacker_host.defaultIntf().name} {pcap_path} &')
     
+    # Make functions available in CLI context
+    globals()['run_pdr_test'] = run_pdr_test
+    globals()['calculate_pdr'] = calculate_pdr
+    
     # Print available commands
     print("\n=== Available Commands ===")
     print("Available hosts:", [h.name for h in net.hosts])
